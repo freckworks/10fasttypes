@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>10 Fast Types</title>
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="5-10-fast-types (1).png">
+<link rel="apple-touch-icon" href="5-10-fast-types (1).png">
 <style>
   html, body { min-height: 100vh; margin: 0; }
   body {
@@ -24,9 +24,30 @@
   .title-main { color: #047857; font-weight: 900; font-size: 1.4em; margin: 4px 0; }
   .cyan { color: #0284c7; } .yellow { color: #b45309; } .green { color: #059669; }
   .red { color: #dc2626; } .gray { color: #065f46; } .white { color: #022c22; font-weight: bold; }
+
+  .lang-selector-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0 6px 0;
+  }
+  select#langSelect {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 800;
+    padding: 8px 14px;
+    border: 2px solid #059669;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #064e3b;
+    cursor: pointer;
+    outline: none;
+  }
+
   .action-box {
     font-size: 1.35rem; font-weight: 900; color: #047857; text-align: center;
-    margin: 28px 0; padding: 14px; border: 3px dashed #059669; border-radius: 10px;
+    margin: 22px 0; padding: 14px; border: 3px dashed #059669; border-radius: 10px;
     background: rgba(255, 255, 255, 0.75); animation: blink 1.1s infinite; cursor: pointer;
   }
   @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
@@ -68,24 +89,39 @@
 <div class="terminal">
   <div class="header-box">
     <div class="emerald-line">============================================</div>
-    <img src="logo.png" id="siteLogoImg" alt="10 Fast Types Logo">
+    <img src="5-10-fast-types (1).png" id="siteLogoImg" alt="10 Fast Types Logo">
     <div class="title-main">10 Fast Types</div>
     <div id="bestDisplay" class="green"></div>
     <div class="emerald-line">============================================</div>
   </div>
   <div class="white">HOW TO PLAY:</div>
-  <div class="gray">1. Tap screen or press any key to start (3, 2, 1, TYPE).</div>
-  <div class="gray">2. Type each of the 10 random words accurately.</div>
-  <div class="gray">3. Press [Enter], [Space], or tap OK to submit each word.</div>
-  <div class="gray">4. Finish all 10 words as fast as possible to record your WPM!</div>
+  <div class="gray">1. Choose your language below (10 world languages supported).</div>
+  <div class="gray">2. Tap screen or press any key to start (3, 2, 1, TYPE).</div>
+  <div class="gray">3. Press [Enter], [Space], or tap OK after each of the 10 words!</div>
   <div class="emerald-line">--------------------------------------------</div>
+
+  <div class="lang-selector-box">
+    <label for="langSelect" style="font-weight:bold;">Language:</label>
+    <select id="langSelect" onchange="changeLanguage(this.value)">
+      <option value="en">English (Inggris)</option>
+      <option value="id">Bahasa Indonesia</option>
+      <option value="es">Español (Spanyol)</option>
+      <option value="fr">Français (Prancis)</option>
+      <option value="de">Deutsch (Jerman)</option>
+      <option value="pt">Português (Portugis)</option>
+      <option value="it">Italiano (Italia)</option>
+      <option value="ms">Bahasa Melayu</option>
+      <option value="tl">Tagalog (Filipina)</option>
+      <option value="jp">Romaji (Jepang)</option>
+    </select>
+  </div>
 
   <div id="pressStartPrompt" class="action-box">Tap here or press any key to start</div>
   <div id="bigCountdown"></div>
 
   <div id="gameBox">
     <div class="status-bar">
-      <span>TARGET: 10 WORDS</span>
+      <span id="langStatus">LANG: ENGLISH</span>
       <span id="progressLabel">Word: 1 / 10</span>
     </div>
     <div id="wordBox">READY</div>
@@ -161,28 +197,50 @@
     playTrumpetChord(chordCEGC, now + grid * 2, grid * 0.85, 0.10); playTrumpetChord(chordCEGC, now + grid * 3, grid * 3.0, 0.115);
   }
 
-  const wordBank = [
-    'speed', 'keyboard', 'trumpet', 'victory', 'matrix', 'sprint', 'reflex', 'number',
-    'memory', 'browser', 'notepad', 'morning', 'horizon', 'dynamic', 'digital', 'quantum',
-    'thunder', 'crystal', 'network', 'formula', 'gravity', 'rocket', 'planet', 'energy',
-    'shadow', 'falcon', 'silver', 'dragon', 'system', 'binary', 'legend', 'master',
-    'stream', 'signal', 'coding', 'studio', 'engine', 'future', 'galaxy', 'action'
-  ];
+  const wordBanks = {
+    en: ['speed','keyboard','trumpet','victory','matrix','sprint','reflex','number','memory','browser','notepad','morning','horizon','dynamic','digital','quantum','thunder','crystal','network','formula','gravity','rocket','planet','energy','shadow','falcon','silver','dragon','system','binary'],
+    id: ['cepat','papan','terompet','menang','angka','ingatan','layar','pagi','langit','bintang','cahaya','energi','roket','planet','samudra','gunung','hujan','angin','petir','bayangan','elang','perak','naga','sistem','kode','studio','mesin','galaksi','aksi','waktu'],
+    es: ['rapido','teclado','trompeta','victoria','matriz','reflejo','numero','memoria','ventana','manana','horizonte','digital','trueno','cristal','energia','cohete','planeta','sombra','halcon','plata','dragon','sistema','binario','leyenda','maestro','senal','codigo','estudio','motor','futuro'],
+    fr: ['vitesse','clavier','trompette','victoire','matrice','reflexe','nombre','memoire','fenetre','matin','horizon','digital','tonnerre','cristal','energie','fusee','planete','ombre','faucon','argent','dragon','systeme','binaire','legende','maitre','signal','code','studio','moteur','futur'],
+    de: ['tempo','tastatur','trompete','sieg','matrix','reflex','nummer','speicher','fenster','morgen','horizont','digital','donner','kristall','energie','rakete','planet','schatten','falke','silber','drache','system','binar','legende','meister','signal','code','studio','motor','zukunft'],
+    pt: ['rapido','teclado','trompete','vitoria','matriz','reflexo','numero','memoria','janela','manha','horizonte','digital','trovao','cristal','energia','foguete','planeta','sombra','falcao','prata','dragao','sistema','binario','lenda','mestre','sinal','codigo','estudio','motor','futuro'],
+    it: ['veloce','tastiera','tromba','vittoria','matrice','riflesso','numero','memoria','finestra','mattina','orizzonte','digitale','tuono','cristallo','energia','razzo','pianeta','ombra','falco','argento','drago','sistema','binario','leggenda','maestro','segnale','codice','studio','motore','futuro'],
+    ms: ['pantas','papan','trompet','menang','nombor','ingatan','skrin','pagi','langit','bintang','cahaya','tenaga','roket','planet','lautan','gunung','hujan','angin','kilat','bayang','helang','perak','naga','sistem','kod','studio','enjin','galaksi','aksi','masa'],
+    tl: ['bilis','teklado','trumpeta','tagumpay','numero','alaala','bintana','umaga','langit','bituin','liwanag','enerhiya','roket','planeta','dagat','bundok','ulan','hangin','kidlat','anino','lawin','pilak','dragon','sistema','kodigo','studio','makina','galaksi','aksyon','oras'],
+    jp: ['hayai','hikari','sora','hoshi','kaze','ame','kaminari','kage','taka','gin','ryu','mirai','ginga','chikara','jikan','oto','uta','kagi','mado','asa','umi','yama','nami','hi','mizu','tsuchi','ki','ishi','sora','yume']
+  };
 
-  let bestWpm = localStorage.getItem('tenFastTypesBestWpm') ? parseInt(localStorage.getItem('tenFastTypesBestWpm'), 10) : null;
+  let currentLang = 'en';
   let words = [], wIndex = 0, totalChars = 0, mistakes = 0, startTime = null, hasStartedSession = false, finished = false, isCountingDown = false, timers = [];
   const pressStartEl = document.getElementById('pressStartPrompt'), bigCountdownEl = document.getElementById('bigCountdown'), gameBoxEl = document.getElementById('gameBox');
   const progressLabelEl = document.getElementById('progressLabel'), wordBoxEl = document.getElementById('wordBox'), wordFormEl = document.getElementById('wordForm');
   const typeInputEl = document.getElementById('typeInput'), feedbackMsgEl = document.getElementById('feedbackMsg'), resultBoxEl = document.getElementById('resultBox');
   const replayBtnEl = document.getElementById('replayBtn'), bestDisplayEl = document.getElementById('bestDisplay');
 
+  function getBestKey() {
+    return currentLang === 'en' ? 'tenFastTypesBestWpm' : `tenFastTypesBestWpm_${currentLang}`;
+  }
+
+  function updateBestDisplay() {
+    const saved = localStorage.getItem(getBestKey());
+    bestDisplayEl.textContent = saved ? `Personal Best (${currentLang.toUpperCase()}): ${saved} WPM` : 'Type 10 random words as fast as you can!';
+  }
+
+  function changeLanguage(lang) {
+    if (isCountingDown) return;
+    currentLang = lang;
+    document.getElementById('langStatus').textContent = `LANG: ${lang.toUpperCase()}`;
+    updateBestDisplay();
+    if (hasStartedSession) startGame();
+  }
+
   function clearTimers() { timers.forEach(t => clearTimeout(t)); timers = []; }
-  function updateBestDisplay() { bestDisplayEl.textContent = bestWpm !== null ? `Personal Best: ${bestWpm} WPM` : 'Type 10 random words as fast as you can!'; }
+
   function startGame() {
     if (isCountingDown) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     clearTimers();
-    const pool = [...wordBank]; words = [];
+    const pool = [...wordBanks[currentLang]]; words = [];
     for (let i = 0; i < 10; i++) { const idx = Math.floor(Math.random() * pool.length); words.push(pool[idx]); pool.splice(idx, 1); }
     wIndex = 0; totalChars = words.reduce((acc, w) => acc + w.length, 0); mistakes = 0; finished = false; startTime = null;
     resultBoxEl.style.display = 'none'; gameBoxEl.style.display = 'none'; bigCountdownEl.style.display = 'flex'; isCountingDown = true;
@@ -195,8 +253,10 @@
     }, 3000));
     timers.push(setTimeout(() => { bigCountdownEl.style.display = 'none'; bigCountdownEl.textContent = ''; }, 4000));
   }
+
   function handleInitialStart() { if (hasStartedSession) return; hasStartedSession = true; pressStartEl.style.display = 'none'; startGame(); }
   function showWord() { progressLabelEl.textContent = `Word: ${wIndex + 1} / 10`; wordBoxEl.textContent = words[wIndex]; feedbackMsgEl.textContent = ''; typeInputEl.value = ''; typeInputEl.focus(); }
+
   function checkCurrentWord() {
     if (isCountingDown || finished) return;
     const val = typeInputEl.value.trim(); if (!val) return;
@@ -207,26 +267,34 @@
       mistakes++; beep(220, 110); feedbackMsgEl.className = 'red'; feedbackMsgEl.textContent = `Wrong! Type "${words[wIndex]}"`; typeInputEl.value = '';
     }
   }
+
   wordFormEl.addEventListener('submit', (e) => { e.preventDefault(); checkCurrentWord(); });
   typeInputEl.addEventListener('input', () => { if (typeInputEl.value.endsWith(' ')) checkCurrentWord(); });
+
   function finishGame() {
     finished = true; const elapsed = (performance.now() - startTime) / 1000, wpm = Math.round((totalChars / 5) / (elapsed / 60));
     gameBoxEl.style.display = 'none'; resultBoxEl.style.display = 'block';
-    document.getElementById('resSummary').textContent = 'FINISHED! 10 / 10 Words Typed';
+    document.getElementById('resSummary').textContent = `FINISHED! 10 / 10 Words (${currentLang.toUpperCase()})`;
     document.getElementById('resStats').textContent = `Speed: ${wpm} WPM | Time: ${elapsed.toFixed(2)} seconds | Mistakes: ${mistakes}`;
-    if (bestWpm === null || wpm > bestWpm) {
-      bestWpm = wpm; localStorage.setItem('tenFastTypesBestWpm', bestWpm); updateBestDisplay();
+    const prevBest = localStorage.getItem(getBestKey()) ? parseInt(localStorage.getItem(getBestKey()), 10) : null;
+    if (prevBest === null || wpm > prevBest) {
+      localStorage.setItem(getBestKey(), wpm); updateBestDisplay();
       document.getElementById('resRecord').textContent = 'NEW PERSONAL RECORD SAVED!';
-    } else document.getElementById('resRecord').textContent = `Personal Best: ${bestWpm} WPM`;
+    } else document.getElementById('resRecord').textContent = `Personal Best (${currentLang.toUpperCase()}): ${prevBest} WPM`;
     playVictoryFanfare();
   }
+
   pressStartEl.addEventListener('click', handleInitialStart);
   replayBtnEl.addEventListener('click', () => { if (finished) startGame(); });
   document.addEventListener('keydown', (e) => {
+    if (document.activeElement === document.getElementById('langSelect')) return;
     if (!hasStartedSession) { e.preventDefault(); handleInitialStart(); return; }
     if (finished && e.key === 'Enter') { e.preventDefault(); startGame(); }
   });
-  document.body.addEventListener('click', () => { if (hasStartedSession && !isCountingDown && !finished) typeInputEl.focus(); });
+  document.body.addEventListener('click', (e) => {
+    if (e.target.closest('.lang-selector-box')) return;
+    if (hasStartedSession && !isCountingDown && !finished) typeInputEl.focus();
+  });
   updateBestDisplay();
 </script>
 </body>
