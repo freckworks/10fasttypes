@@ -4,151 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>10 Fast Types</title>
-<link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23064e3b' stroke='%2310b981' stroke-width='8'/%3E%3Ctext x='20' y='78' font-family='Consolas, monospace' font-size='54' font-weight='900' fill='%23ffb703'%3E10%3E%3C/text%3E%3Ccircle cx='94' cy='92' r='22' fill='%2310b981' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M83 92 L91 100 L105 84' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link id="appleTouchIcon" rel="apple-touch-icon" href="">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
 <style>
-  html, body {
-    min-height: 100vh;
-    margin: 0;
-  }
+  html, body { min-height: 100vh; margin: 0; }
   body {
-    background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-    color: #064e3b;
-    font-family: 'Consolas', 'Courier New', monospace;
-    display: flex;
-    justify-content: center;
-    padding: 20px 20px 64px 20px;
-    box-sizing: border-box;
-    position: relative;
+    background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%); color: #064e3b;
+    font-family: 'Consolas', 'Courier New', monospace; display: flex; justify-content: center;
+    padding: 20px 20px 64px 20px; box-sizing: border-box; position: relative;
   }
   #madeFromBadge {
-    position: fixed;
-    bottom: 12px;
-    left: 16px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #065f46;
-    line-height: 1.4;
-    z-index: 10;
+    position: fixed; bottom: 12px; left: 16px; font-size: 0.85rem; font-weight: 700;
+    color: #065f46; line-height: 1.4; z-index: 10;
   }
-  .terminal {
-    width: 100%;
-    max-width: 620px;
-    line-height: 1.5;
-    font-weight: 600;
-  }
-  .header-box {
-    text-align: center;
-  }
+  .terminal { width: 100%; max-width: 620px; line-height: 1.5; font-weight: 600; }
+  .header-box { text-align: center; }
+  #siteLogoImg { width: 64px; height: 64px; border-radius: 14px; display: block; margin: 6px auto 4px auto; }
   .emerald-line { color: #059669; font-weight: bold; }
   .title-main { color: #047857; font-weight: 900; font-size: 1.4em; margin: 4px 0; }
-  .cyan { color: #0284c7; }
-  .yellow { color: #b45309; }
-  .green { color: #059669; }
-  .red { color: #dc2626; }
-  .gray { color: #065f46; }
-  .white { color: #022c22; font-weight: bold; }
-
+  .cyan { color: #0284c7; } .yellow { color: #b45309; } .green { color: #059669; }
+  .red { color: #dc2626; } .gray { color: #065f46; } .white { color: #022c22; font-weight: bold; }
   .action-box {
-    font-size: 1.35rem;
-    font-weight: 900;
-    color: #047857;
-    text-align: center;
-    margin: 28px 0;
-    padding: 14px;
-    border: 3px dashed #059669;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.75);
-    animation: blink 1.1s infinite;
-    cursor: pointer;
+    font-size: 1.35rem; font-weight: 900; color: #047857; text-align: center;
+    margin: 28px 0; padding: 14px; border: 3px dashed #059669; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.75); animation: blink 1.1s infinite; cursor: pointer;
   }
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.45; }
-  }
-
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
   #bigCountdown {
-    font-size: 4.5rem;
-    font-weight: 900;
-    color: #FFB703;
+    font-size: 4.5rem; font-weight: 900; color: #FFB703;
     text-shadow: 2px 3px 0px #9e6b00, 0 0 12px rgba(255, 183, 3, 0.45);
-    text-align: center;
-    margin: 18px 0;
-    letter-spacing: 3px;
-    min-height: 5.2rem;
-    display: none;
-    align-items: center;
-    justify-content: center;
+    text-align: center; margin: 18px 0; letter-spacing: 3px;
+    min-height: 5.2rem; display: none; align-items: center; justify-content: center;
   }
-
-  #gameBox {
-    display: none;
-    margin-top: 14px;
-  }
+  #gameBox { display: none; margin-top: 14px; }
   .status-bar {
-    display: flex;
-    justify-content: space-between;
-    font-weight: 800;
-    color: #047857;
-    margin-bottom: 12px;
-    border-bottom: 2px dashed #059669;
-    padding-bottom: 6px;
+    display: flex; justify-content: space-between; font-weight: 800; color: #047857;
+    margin-bottom: 12px; border-bottom: 2px dashed #059669; padding-bottom: 6px;
   }
   #wordBox {
-    font-size: 2.1rem;
-    font-weight: 900;
-    text-align: center;
-    letter-spacing: 2px;
-    color: #022c22;
-    background: #ffffff;
-    padding: 20px;
-    border: 3px solid #059669;
-    border-radius: 10px;
-    margin-bottom: 14px;
-    user-select: none;
+    font-size: 2.1rem; font-weight: 900; text-align: center; letter-spacing: 2px;
+    color: #022c22; background: #ffffff; padding: 20px; border: 3px solid #059669;
+    border-radius: 10px; margin-bottom: 14px; user-select: none;
   }
-  .input-form {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
+  .input-form { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
   input {
-    background: transparent;
-    border: none;
-    border-bottom: 3px solid #059669;
-    color: #022c22;
-    font-family: inherit;
-    font-size: 20px;
-    font-weight: bold;
-    outline: none;
-    flex: 1;
-    min-width: 0;
+    background: transparent; border: none; border-bottom: 3px solid #059669;
+    color: #022c22; font-family: inherit; font-size: 20px; font-weight: bold;
+    outline: none; flex: 1; min-width: 0;
   }
   .submit-btn {
-    background: #059669;
-    color: #ffffff;
-    font-family: inherit;
-    font-weight: 900;
-    font-size: 15px;
-    border: none;
-    border-radius: 6px;
-    padding: 8px 14px;
-    cursor: pointer;
+    background: #059669; color: #ffffff; font-family: inherit; font-weight: 900;
+    font-size: 15px; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer;
   }
-  #feedbackMsg {
-    min-height: 1.4em;
-    margin-top: 8px;
-    font-weight: bold;
-  }
-  #resultBox {
-    display: none;
-    margin-top: 16px;
-    padding: 16px;
-    background: #ffffff;
-    border: 3px solid #059669;
-    border-radius: 10px;
-  }
+  #feedbackMsg { min-height: 1.4em; margin-top: 8px; font-weight: bold; }
+  #resultBox { display: none; margin-top: 16px; padding: 16px; background: #ffffff; border: 3px solid #059669; border-radius: 10px; }
   #resultBox div { margin-bottom: 6px; }
 </style>
 </head>
@@ -159,6 +68,7 @@
 <div class="terminal">
   <div class="header-box">
     <div class="emerald-line">============================================</div>
+    <img src="logo.png" id="siteLogoImg" alt="10 Fast Types Logo">
     <div class="title-main">10 Fast Types</div>
     <div id="bestDisplay" class="green"></div>
     <div class="emerald-line">============================================</div>
@@ -196,132 +106,59 @@
 </div>
 
 <script>
-  (function generateEmbeddedAppIcon() {
-    const svgEl = document.getElementById('appFavicon');
-    if (!svgEl) return;
-    const img = new Image();
-    img.onload = function () {
-      const canvas = document.createElement('canvas');
-      canvas.width = 256;
-      canvas.height = 256;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, 256, 256);
-      const pngDataUrl = canvas.toDataURL('image/png');
-      svgEl.type = 'image/png';
-      svgEl.href = pngDataUrl;
-      const touchIcon = document.getElementById('appleTouchIcon');
-      if (touchIcon) touchIcon.href = pngDataUrl;
-    };
-    img.src = svgEl.href;
-  })();
-
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-
   function beep(freq, duration) {
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.value = freq;
+    const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+    osc.type = 'triangle'; osc.frequency.value = freq;
     gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration / 1000);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration / 1000);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration / 1000);
   }
-
   const noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.1, audioCtx.sampleRate);
   const noiseData = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < noiseData.length; i++) {
-    noiseData[i] = Math.random() * 2 - 1;
-  }
+  for (let i = 0; i < noiseData.length; i++) noiseData[i] = Math.random() * 2 - 1;
 
   function playRealTrumpetNote(freq, startTime, duration, volume = 0.25) {
-    const harmonics = new Float32Array([
-      0, 0.85, 1.00, 0.92, 0.78, 0.62, 0.48, 0.34, 0.22, 0.14, 0.09, 0.05, 0.03, 0.015
-    ]);
-    const imag = new Float32Array(harmonics.length);
-    const trumpetWave = audioCtx.createPeriodicWave(harmonics, imag, { disableNormalization: false });
-
-    const osc = audioCtx.createOscillator();
-    osc.setPeriodicWave(trumpetWave);
-
-    osc.frequency.setValueAtTime(freq * 0.975, startTime);
-    osc.frequency.exponentialRampToValueAtTime(freq, startTime + 0.028);
-
+    const harmonics = new Float32Array([0, 0.85, 1.00, 0.92, 0.78, 0.62, 0.48, 0.34, 0.22, 0.14, 0.09, 0.05, 0.03, 0.015]);
+    const trumpetWave = audioCtx.createPeriodicWave(harmonics, new Float32Array(harmonics.length), { disableNormalization: false });
+    const osc = audioCtx.createOscillator(); osc.setPeriodicWave(trumpetWave);
+    osc.frequency.setValueAtTime(freq * 0.975, startTime); osc.frequency.exponentialRampToValueAtTime(freq, startTime + 0.028);
     if (duration > 0.35) {
-      const vibrato = audioCtx.createOscillator();
-      const vibGain = audioCtx.createGain();
-      vibrato.frequency.setValueAtTime(5.2, startTime);
-      vibGain.gain.setValueAtTime(0, startTime);
+      const vibrato = audioCtx.createOscillator(); const vibGain = audioCtx.createGain();
+      vibrato.frequency.setValueAtTime(5.2, startTime); vibGain.gain.setValueAtTime(0, startTime);
       vibGain.gain.linearRampToValueAtTime(freq * 0.006, startTime + 0.22);
-      vibrato.connect(vibGain);
-      vibGain.connect(osc.frequency);
-      vibrato.start(startTime);
-      vibrato.stop(startTime + duration + 0.05);
+      vibrato.connect(vibGain); vibGain.connect(osc.frequency); vibrato.start(startTime); vibrato.stop(startTime + duration + 0.05);
     }
-
-    const brassFilter = audioCtx.createBiquadFilter();
-    brassFilter.type = 'lowpass';
-    brassFilter.Q.setValueAtTime(1.8, startTime);
+    const brassFilter = audioCtx.createBiquadFilter(); brassFilter.type = 'lowpass'; brassFilter.Q.setValueAtTime(1.8, startTime);
     brassFilter.frequency.setValueAtTime(freq * 1.5, startTime);
     brassFilter.frequency.exponentialRampToValueAtTime(Math.min(5500, freq * 9), startTime + 0.04);
     brassFilter.frequency.exponentialRampToValueAtTime(Math.min(3600, freq * 6), startTime + duration);
-
-    const bellPeak = audioCtx.createBiquadFilter();
-    bellPeak.type = 'peaking';
-    bellPeak.frequency.setValueAtTime(1150, startTime);
-    bellPeak.Q.setValueAtTime(2.0, startTime);
-    bellPeak.gain.setValueAtTime(6.5, startTime);
-
-    const breathSrc = audioCtx.createBufferSource();
-    breathSrc.buffer = noiseBuffer;
-    const breathFilter = audioCtx.createBiquadFilter();
-    breathFilter.type = 'bandpass';
-    breathFilter.frequency.setValueAtTime(freq * 3, startTime);
-    breathFilter.Q.setValueAtTime(3.0, startTime);
-    const breathGain = audioCtx.createGain();
-    breathGain.gain.setValueAtTime(volume * 0.35, startTime);
+    const bellPeak = audioCtx.createBiquadFilter(); bellPeak.type = 'peaking'; bellPeak.frequency.setValueAtTime(1150, startTime);
+    bellPeak.Q.setValueAtTime(2.0, startTime); bellPeak.gain.setValueAtTime(6.5, startTime);
+    const breathSrc = audioCtx.createBufferSource(); breathSrc.buffer = noiseBuffer;
+    const breathFilter = audioCtx.createBiquadFilter(); breathFilter.type = 'bandpass';
+    breathFilter.frequency.setValueAtTime(freq * 3, startTime); breathFilter.Q.setValueAtTime(3.0, startTime);
+    const breathGain = audioCtx.createGain(); breathGain.gain.setValueAtTime(volume * 0.35, startTime);
     breathGain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.035);
-
-    breathSrc.connect(breathFilter);
-    breathFilter.connect(breathGain);
-    breathGain.connect(audioCtx.destination);
-    breathSrc.start(startTime);
-    breathSrc.stop(startTime + 0.04);
-
-    const mainGain = audioCtx.createGain();
-    mainGain.gain.setValueAtTime(0.0001, startTime);
+    breathSrc.connect(breathFilter); breathFilter.connect(breathGain); breathGain.connect(audioCtx.destination);
+    breathSrc.start(startTime); breathSrc.stop(startTime + 0.04);
+    const mainGain = audioCtx.createGain(); mainGain.gain.setValueAtTime(0.0001, startTime);
     mainGain.gain.linearRampToValueAtTime(volume, startTime + 0.025);
     mainGain.gain.setValueAtTime(volume * 0.92, startTime + Math.max(0.03, duration - 0.035));
     mainGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-    osc.connect(brassFilter);
-    brassFilter.connect(bellPeak);
-    bellPeak.connect(mainGain);
-    mainGain.connect(audioCtx.destination);
-
-    osc.start(startTime);
-    osc.stop(startTime + duration + 0.03);
+    osc.connect(brassFilter); brassFilter.connect(bellPeak); bellPeak.connect(mainGain); mainGain.connect(audioCtx.destination);
+    osc.start(startTime); osc.stop(startTime + duration + 0.03);
   }
-
   function playTrumpetChord(freqs, startTime, duration, volumePerNote = 0.095) {
-    freqs.forEach((f, idx) => {
-      playRealTrumpetNote(f, startTime + idx * 0.003, duration, volumePerNote);
-    });
+    freqs.forEach((f, idx) => playRealTrumpetNote(f, startTime + idx * 0.003, duration, volumePerNote));
   }
-
   function playVictoryFanfare() {
     if (audioCtx.state === 'suspended') audioCtx.resume();
-    const now = audioCtx.currentTime + 0.03;
-    const chordCEGC = [261.63, 329.63, 392.00, 523.25];
-    const grid = 0.17;
-
-    playTrumpetChord(chordCEGC, now, grid * 0.85, 0.09);
-    playTrumpetChord(chordCEGC, now + grid * 1, grid * 0.85, 0.095);
-    playTrumpetChord(chordCEGC, now + grid * 2, grid * 0.85, 0.10);
-    playTrumpetChord(chordCEGC, now + grid * 3, grid * 3.0, 0.115);
+    const now = audioCtx.currentTime + 0.03; const chordCEGC = [261.63, 329.63, 392.00, 523.25]; const grid = 0.17;
+    playTrumpetChord(chordCEGC, now, grid * 0.85, 0.09); playTrumpetChord(chordCEGC, now + grid * 1, grid * 0.85, 0.095);
+    playTrumpetChord(chordCEGC, now + grid * 2, grid * 0.85, 0.10); playTrumpetChord(chordCEGC, now + grid * 3, grid * 3.0, 0.115);
   }
 
   const wordBank = [
@@ -333,183 +170,63 @@
   ];
 
   let bestWpm = localStorage.getItem('tenFastTypesBestWpm') ? parseInt(localStorage.getItem('tenFastTypesBestWpm'), 10) : null;
-  let words = [];
-  let wIndex = 0;
-  let totalChars = 0;
-  let mistakes = 0;
-  let startTime = null;
-  let hasStartedSession = false;
-  let finished = false;
-  let isCountingDown = false;
-  let timers = [];
+  let words = [], wIndex = 0, totalChars = 0, mistakes = 0, startTime = null, hasStartedSession = false, finished = false, isCountingDown = false, timers = [];
+  const pressStartEl = document.getElementById('pressStartPrompt'), bigCountdownEl = document.getElementById('bigCountdown'), gameBoxEl = document.getElementById('gameBox');
+  const progressLabelEl = document.getElementById('progressLabel'), wordBoxEl = document.getElementById('wordBox'), wordFormEl = document.getElementById('wordForm');
+  const typeInputEl = document.getElementById('typeInput'), feedbackMsgEl = document.getElementById('feedbackMsg'), resultBoxEl = document.getElementById('resultBox');
+  const replayBtnEl = document.getElementById('replayBtn'), bestDisplayEl = document.getElementById('bestDisplay');
 
-  const pressStartEl = document.getElementById('pressStartPrompt');
-  const bigCountdownEl = document.getElementById('bigCountdown');
-  const gameBoxEl = document.getElementById('gameBox');
-  const progressLabelEl = document.getElementById('progressLabel');
-  const wordBoxEl = document.getElementById('wordBox');
-  const wordFormEl = document.getElementById('wordForm');
-  const typeInputEl = document.getElementById('typeInput');
-  const feedbackMsgEl = document.getElementById('feedbackMsg');
-  const resultBoxEl = document.getElementById('resultBox');
-  const replayBtnEl = document.getElementById('replayBtn');
-  const bestDisplayEl = document.getElementById('bestDisplay');
-
-  function clearTimers() {
-    timers.forEach(t => clearTimeout(t));
-    timers = [];
-  }
-
-  function updateBestDisplay() {
-    if (bestWpm !== null) {
-      bestDisplayEl.textContent = `Personal Best: ${bestWpm} WPM`;
-    } else {
-      bestDisplayEl.textContent = 'Type 10 random words as fast as you can!';
-    }
-  }
-
+  function clearTimers() { timers.forEach(t => clearTimeout(t)); timers = []; }
+  function updateBestDisplay() { bestDisplayEl.textContent = bestWpm !== null ? `Personal Best: ${bestWpm} WPM` : 'Type 10 random words as fast as you can!'; }
   function startGame() {
     if (isCountingDown) return;
     if (audioCtx.state === 'suspended') audioCtx.resume();
     clearTimers();
-
-    const pool = [...wordBank];
-    words = [];
-    for (let i = 0; i < 10; i++) {
-      const idx = Math.floor(Math.random() * pool.length);
-      words.push(pool[idx]);
-      pool.splice(idx, 1);
-    }
-
-    wIndex = 0;
-    totalChars = words.reduce((acc, w) => acc + w.length, 0);
-    mistakes = 0;
-    finished = false;
-    startTime = null;
-
-    resultBoxEl.style.display = 'none';
-    gameBoxEl.style.display = 'none';
-    bigCountdownEl.style.display = 'flex';
-    isCountingDown = true;
-
-    bigCountdownEl.textContent = '3';
-    beep(440, 120);
-
+    const pool = [...wordBank]; words = [];
+    for (let i = 0; i < 10; i++) { const idx = Math.floor(Math.random() * pool.length); words.push(pool[idx]); pool.splice(idx, 1); }
+    wIndex = 0; totalChars = words.reduce((acc, w) => acc + w.length, 0); mistakes = 0; finished = false; startTime = null;
+    resultBoxEl.style.display = 'none'; gameBoxEl.style.display = 'none'; bigCountdownEl.style.display = 'flex'; isCountingDown = true;
+    bigCountdownEl.textContent = '3'; beep(440, 120);
+    timers.push(setTimeout(() => { bigCountdownEl.textContent = '2'; beep(440, 120); }, 1000));
+    timers.push(setTimeout(() => { bigCountdownEl.textContent = '1'; beep(440, 120); }, 2000));
     timers.push(setTimeout(() => {
-      bigCountdownEl.textContent = '2';
-      beep(440, 120);
-    }, 1000));
-
-    timers.push(setTimeout(() => {
-      bigCountdownEl.textContent = '1';
-      beep(440, 120);
-    }, 2000));
-
-    timers.push(setTimeout(() => {
-      bigCountdownEl.textContent = 'TYPE';
-      beep(880, 220);
-      isCountingDown = false;
-      gameBoxEl.style.display = 'block';
-      showWord();
-      startTime = performance.now();
-      typeInputEl.focus();
+      bigCountdownEl.textContent = 'TYPE'; beep(880, 220); isCountingDown = false; gameBoxEl.style.display = 'block';
+      showWord(); startTime = performance.now(); typeInputEl.focus();
     }, 3000));
-
-    timers.push(setTimeout(() => {
-      bigCountdownEl.style.display = 'none';
-      bigCountdownEl.textContent = '';
-    }, 4000));
+    timers.push(setTimeout(() => { bigCountdownEl.style.display = 'none'; bigCountdownEl.textContent = ''; }, 4000));
   }
-
-  function handleInitialStart() {
-    if (hasStartedSession) return;
-    hasStartedSession = true;
-    pressStartEl.style.display = 'none';
-    startGame();
-  }
-
-  function showWord() {
-    progressLabelEl.textContent = `Word: ${wIndex + 1} / 10`;
-    wordBoxEl.textContent = words[wIndex];
-    feedbackMsgEl.textContent = '';
-    typeInputEl.value = '';
-    typeInputEl.focus();
-  }
-
+  function handleInitialStart() { if (hasStartedSession) return; hasStartedSession = true; pressStartEl.style.display = 'none'; startGame(); }
+  function showWord() { progressLabelEl.textContent = `Word: ${wIndex + 1} / 10`; wordBoxEl.textContent = words[wIndex]; feedbackMsgEl.textContent = ''; typeInputEl.value = ''; typeInputEl.focus(); }
   function checkCurrentWord() {
     if (isCountingDown || finished) return;
-    const val = typeInputEl.value.trim();
-    if (!val) return;
-
+    const val = typeInputEl.value.trim(); if (!val) return;
     if (val.toLowerCase() === words[wIndex].toLowerCase()) {
-      beep(660, 65);
-      wIndex++;
-      if (wIndex >= 10) {
-        finishGame();
-      } else {
-        showWord();
-      }
+      beep(660, 65); wIndex++;
+      if (wIndex >= 10) finishGame(); else showWord();
     } else {
-      mistakes++;
-      beep(220, 110);
-      feedbackMsgEl.className = 'red';
-      feedbackMsgEl.textContent = `Wrong! Type "${words[wIndex]}"`;
-      typeInputEl.value = '';
+      mistakes++; beep(220, 110); feedbackMsgEl.className = 'red'; feedbackMsgEl.textContent = `Wrong! Type "${words[wIndex]}"`; typeInputEl.value = '';
     }
   }
-
-  wordFormEl.addEventListener('submit', (e) => {
-    e.preventDefault();
-    checkCurrentWord();
-  });
-
-  typeInputEl.addEventListener('input', () => {
-    if (typeInputEl.value.endsWith(' ')) {
-      checkCurrentWord();
-    }
-  });
-
+  wordFormEl.addEventListener('submit', (e) => { e.preventDefault(); checkCurrentWord(); });
+  typeInputEl.addEventListener('input', () => { if (typeInputEl.value.endsWith(' ')) checkCurrentWord(); });
   function finishGame() {
-    finished = true;
-    const elapsed = (performance.now() - startTime) / 1000;
-    const wpm = Math.round((totalChars / 5) / (elapsed / 60));
-
-    gameBoxEl.style.display = 'none';
-    resultBoxEl.style.display = 'block';
-
+    finished = true; const elapsed = (performance.now() - startTime) / 1000, wpm = Math.round((totalChars / 5) / (elapsed / 60));
+    gameBoxEl.style.display = 'none'; resultBoxEl.style.display = 'block';
     document.getElementById('resSummary').textContent = 'FINISHED! 10 / 10 Words Typed';
     document.getElementById('resStats').textContent = `Speed: ${wpm} WPM | Time: ${elapsed.toFixed(2)} seconds | Mistakes: ${mistakes}`;
-
     if (bestWpm === null || wpm > bestWpm) {
-      bestWpm = wpm;
-      localStorage.setItem('tenFastTypesBestWpm', bestWpm);
-      updateBestDisplay();
+      bestWpm = wpm; localStorage.setItem('tenFastTypesBestWpm', bestWpm); updateBestDisplay();
       document.getElementById('resRecord').textContent = 'NEW PERSONAL RECORD SAVED!';
-    } else {
-      document.getElementById('resRecord').textContent = `Personal Best: ${bestWpm} WPM`;
-    }
-
+    } else document.getElementById('resRecord').textContent = `Personal Best: ${bestWpm} WPM`;
     playVictoryFanfare();
   }
-
   pressStartEl.addEventListener('click', handleInitialStart);
-  replayBtnEl.addEventListener('click', () => {
-    if (finished) startGame();
-  });
-
+  replayBtnEl.addEventListener('click', () => { if (finished) startGame(); });
   document.addEventListener('keydown', (e) => {
-    if (!hasStartedSession) {
-      e.preventDefault();
-      handleInitialStart();
-      return;
-    }
-
-    if (finished && e.key === 'Enter') {
-      e.preventDefault();
-      startGame();
-    }
+    if (!hasStartedSession) { e.preventDefault(); handleInitialStart(); return; }
+    if (finished && e.key === 'Enter') { e.preventDefault(); startGame(); }
   });
-
+  document.body.addEventListener('click', () => { if (hasStartedSession && !isCountingDown && !finished) typeInputEl.focus(); });
   updateBestDisplay();
 </script>
 </body>
