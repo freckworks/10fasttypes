@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>10 Fast Types</title>
-<link rel="icon" type="image/png" href="5-10-fast-types.png">
-<link rel="apple-touch-icon" href="5-10-fast-types.png">
+<link rel="icon" type="image/png" href="logo.png?v=2">
+<link rel="apple-touch-icon" href="logo.png?v=2">
 <style>
   html, body { min-height: 100vh; margin: 0; }
   body {
@@ -31,6 +31,7 @@
     justify-content: center;
     gap: 10px;
     margin: 14px 0 6px 0;
+    flex-wrap: wrap;
   }
   select#langSelect {
     font-family: inherit;
@@ -89,7 +90,7 @@
 <div class="terminal">
   <div class="header-box">
     <div class="emerald-line">============================================</div>
-    <img src="5-10-fast-types.png" id="siteLogoImg" alt="10 Fast Types Logo">
+    <img src="logo.png?v=2" id="siteLogoImg" alt="10 Fast Types Logo">
     <div class="title-main">10 Fast Types</div>
     <div id="bestDisplay" class="green"></div>
     <div class="emerald-line">============================================</div>
@@ -101,18 +102,18 @@
   <div class="emerald-line">--------------------------------------------</div>
 
   <div class="lang-selector-box">
-    <label for="langSelect" style="font-weight:bold;">Language:</label>
+    <label for="langSelect" style="font-weight:bold;">Language for Types:</label>
     <select id="langSelect" onchange="changeLanguage(this.value)">
-      <option value="en">English (Inggris)</option>
-      <option value="id">Bahasa Indonesia</option>
-      <option value="es">Español (Spanyol)</option>
-      <option value="fr">Français (Prancis)</option>
-      <option value="de">Deutsch (Jerman)</option>
-      <option value="pt">Português (Portugis)</option>
-      <option value="it">Italiano (Italia)</option>
-      <option value="ms">Bahasa Melayu</option>
-      <option value="tl">Tagalog (Filipina)</option>
-      <option value="jp">Romaji (Jepang)</option>
+      <option value="en">English (English)</option>
+      <option value="id">Bahasa Indonesia (Indonesian)</option>
+      <option value="es">Español (Spanish)</option>
+      <option value="fr">Français (French)</option>
+      <option value="de">Deutsch (German)</option>
+      <option value="pt">Português (Portuguese)</option>
+      <option value="it">Italiano (Italian)</option>
+      <option value="ms">Bahasa Melayu (Malay)</option>
+      <option value="tl">Tagalog (Filipino)</option>
+      <option value="jp">Romaji (Japanese)</option>
     </select>
   </div>
 
